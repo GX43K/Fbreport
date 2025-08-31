@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KINGHEMAT REPORTER</title>
+  <style>
+    body, html {
+      margin: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(120deg, #0f2027, #2c5364);
+      animation: bgChange 30s infinite alternate;
+      flex-direction: column;
+      padding: 20px;
+      box-sizing: border-box;
+    }@keyframes bgChange {
+  0% { background: linear-gradient(120deg, #0f2027, #2c5364); }
+  25% { background: linear-gradient(120deg, #1d976c, #93f9b9); }
+  50% { background: linear-gradient(120deg, #373b44, #4286f4); }
+  75% { background: linear-gradient(120deg, #355c7d, #6c5b7b, #c06c84); }
+  100% { background: linear-gradient(120deg, #0f2027, #2c5364); }
+}
+
+.logo {
+  font-size: 60px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 40px #ffcc00;
+  margin-bottom: 30px;
+}
+
+.form-container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  color: #fff;
+  max-width: 600px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 8px;
+}
+
+.button-container {
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(45deg, #00ffcc, #0066ff);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+.btn.join {
+  background: linear-gradient(45deg, #ff0066, #ff9900);
+}
+
+.output {
+  margin-top: 20px;
+  background: rgba(0,0,0,0.7);
+  padding: 15px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  max-height: 400px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+  </style>
+</head>
+<body>
+  <div class="logo">KINGHEMAT</div>  <div class="form-container">
+    <label for="reportLink">Previous Report Link or ID:</label>
+    <input type="text" id="reportLink" placeholder="Paste your report URL or ID here" /><label for="yourName">Your Name:</label>
+<input type="text" id="yourName" placeholder="Enter your full name" />
+
+<div class="output" id="output"></div>
+
+  </div>  <div class="button-container">
+    <button class="btn" onclick="sendEmail()">EMAIL Send</button>
+    <a href="https://t.me/PRO43ZONE" target="_blank" class="btn join">Join</a>
+  </div>  <script>
+    function sendEmail() {
+      const name = document.getElementById('yourName').value.trim();
+      const report = document.getElementById('reportLink').value.trim();
+
+      if (!name || !report) {
+        document.getElementById('output').textContent = '⚠️ Please enter both your name and report link/ID.';
+        return;
+      }
+
+      const emailBody = `Hello Facebook Support Team,\n\nMy name is ${name}. I am writing to urgently follow up on a report I previously submitted. The report concerns a serious violation of Facebook policies that requires immediate attention.\n\nDetails of the previous report: ${report}\n\nSummary of issue: The account/page/post referenced in the report has been engaging in repeated activities that clearly violate Facebook's community standards, including but not limited to impersonation, harassment, hate speech, and other malicious behaviors.\n\nRequested actions: I kindly request a thorough review of this case and appropriate action to be taken, including but not limited to: suspension or removal of the reported account, page, or post; restoration of access for legitimate users; and any other remedial steps necessary to ensure compliance with Facebook policies.\n\nSupporting evidence: Screenshots, links, and other relevant documentation have been attached in the original report. Please refer to them for detailed context.\n\nI am available to provide any additional information required for the investigation. Thank you very much for your urgent attention to this matter.\n\nSincerely,\n${name}`;
+
+      const subject = encodeURIComponent('Urgent Follow-up on Report');
+      const body = encodeURIComponent(emailBody);
+      window.location.href = `mailto:notification@facebookmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('output').textContent = emailBody;
+    }
+  </script></body>
+</html> 
